@@ -2,6 +2,10 @@
 [![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/usb-star001/best-space-exploration-game-20261204-1200/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
 [![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/usb-star001/best-space-exploration-game-20261204-1200/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
 
+**[▶ Play Starfall Prospector in your browser](https://usb-star001.github.io/best-space-exploration-game-20261204-1200/)** — no install, works on phone and desktop.
+
+[![Starfall Prospector cover](screenshots/1-title.jpg)](https://usb-star001.github.io/best-space-exploration-game-20261204-1200/)
+
 # Starfall Prospector — Survey the Aurelia System
 
 A complete space exploration game: pilot the survey ship **Starfall** across a living star system, survey all **9 planets**, and bring home **4 resource types**. No libraries, no network requests — plain static files that open in desktop Chrome.
@@ -37,9 +41,9 @@ node serve.ts
 
 ## How it is built
 
-- `game/` — the game: `index.html` plus ES modules under `game/src/` (`config`, `random`, `world`, `render`, `input`, `audio`, `shots`, `main`). No library, no network request.
-- `main.ts` — the Node 22 entrypoint: copies `game/` and `screenshots/` to `/output` and writes `dossier.json` with `vendor/makefun-game.ts`.
-- `screenshots/` — 4 real renders of the game's own code (title, mid-game, survey, complete), each staged by playing the real rules forward from a seed.
+- `game/` — the game: `index.html` plus ES modules under `game/src/` (`config`, `random`, `world`, `render`, `audio`, `input`, `ui`, `main`).
+- `main.ts` — the Node 22 entrypoint: copies `game/` and `screenshots/` to `/output` and writes `dossier.json` (the dossier describes the game, it does not contain it).
+- `screenshots/` — 4 real renders of the game's own code (title, mid-game, survey, complete), each stamped with a seed.
 - `shots.json` — the four screenshot scenes (`?shot=start|play|survey|complete&seed=1`).
 
 ## Verify it
